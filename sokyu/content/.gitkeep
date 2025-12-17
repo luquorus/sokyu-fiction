@@ -1,0 +1,3 @@
+# Content directory for FS mode
+# When CONTENT_MODE=fs, MDX files will be stored here
+

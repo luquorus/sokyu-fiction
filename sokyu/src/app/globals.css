@@ -1,0 +1,410 @@
+@import url('https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400&family=Nunito:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-nunito: 'Nunito', system-ui, sans-serif;
+  --font-crimson: 'Crimson Pro', Georgia, serif;
+  --font-playfair: 'Playfair Display', Georgia, serif;
+}
+
+@layer base {
+  * {
+    @apply border-gray-200 dark:border-gray-700;
+  }
+
+  body {
+    @apply bg-sky-50 text-gray-800 dark:bg-slate-900 dark:text-gray-100;
+    font-family: var(--font-nunito);
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  ::selection {
+    @apply bg-sakura-200 text-sakura-900 dark:bg-sakura-800 dark:text-sakura-100;
+  }
+}
+
+@layer components {
+  /* Glassmorphism base - using direct CSS to avoid circular dependency */
+  .glass {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .dark .glass {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-card {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    @apply rounded-2xl p-6;
+  }
+
+  .dark .glass-card {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  .glass-panel {
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    @apply rounded-xl;
+  }
+
+  .dark .glass-panel {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+  }
+
+  /* Spring sky gradient background */
+  .bg-spring {
+    background: linear-gradient(
+      180deg,
+      #e0f7fa 0%,
+      #b2ebf2 20%,
+      #e8f5e9 50%,
+      #fff8e1 80%,
+      #fce4ec 100%
+    );
+  }
+
+  .bg-spring-dark {
+    background: linear-gradient(
+      180deg,
+      #0f172a 0%,
+      #1e293b 30%,
+      #1e3a5f 60%,
+      #312e81 100%
+    );
+  }
+
+  /* Sakura decorations */
+  .sakura-pattern {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cpath fill='%23fce4ec' fill-opacity='0.4' d='M30 15c-2.76 0-5 2.24-5 5 0 1.66.82 3.13 2.07 4.03-.15.31-.24.64-.28 1-.04.36-.02.73.06 1.09.08.36.22.7.42 1.01.2.31.46.58.77.79.31.21.66.37 1.03.46.37.09.75.11 1.12.05.37-.06.72-.19 1.04-.38.32-.19.6-.44.83-.73.23-.29.4-.62.51-.97.11-.35.15-.72.12-1.08C34.18 23.13 35 21.66 35 20c0-2.76-2.24-5-5-5z'/%3E%3C/svg%3E");
+  }
+
+  /* Prose styling for content */
+  .prose-sakura {
+    @apply prose prose-slate dark:prose-invert max-w-none;
+  }
+
+  .prose-sakura h1, .prose-sakura h2, .prose-sakura h3, .prose-sakura h4 {
+    font-family: var(--font-playfair);
+    @apply font-medium;
+  }
+
+  .prose-sakura h1 {
+    @apply text-3xl;
+  }
+
+  .prose-sakura h2 {
+    @apply text-2xl;
+  }
+
+  .prose-sakura h3 {
+    @apply text-xl;
+  }
+
+  .prose-sakura a {
+    @apply text-sky-600 no-underline;
+  }
+
+  .prose-sakura a:hover {
+    @apply text-sakura-500;
+  }
+
+  .prose-sakura blockquote {
+    @apply border-sakura-300 bg-sakura-50/50 rounded-r-lg py-2 px-4 not-italic;
+  }
+
+  .dark .prose-sakura blockquote {
+    @apply bg-sakura-900/20;
+  }
+
+  .prose-sakura code {
+    @apply bg-sky-100 px-1.5 py-0.5 rounded;
+  }
+
+  .dark .prose-sakura code {
+    @apply bg-slate-700;
+  }
+
+  .prose-sakura pre {
+    @apply bg-slate-800;
+  }
+
+  .dark .prose-sakura pre {
+    @apply bg-slate-900;
+  }
+
+  /* Reading preferences */
+  .reader-mode {
+    font-family: var(--font-crimson);
+    @apply text-lg leading-relaxed;
+  }
+
+  .reader-mode.paper {
+    @apply bg-amber-50/90;
+  }
+
+  .dark .reader-mode.paper {
+    @apply bg-amber-900/20;
+  }
+
+  /* Custom scrollbar */
+  .custom-scrollbar::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-track {
+    @apply bg-transparent;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-sky-300/50 rounded-full;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    @apply bg-slate-600/50;
+  }
+
+  .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-sky-400/70;
+  }
+
+  .dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    @apply bg-slate-500/70;
+  }
+
+  /* Button variants */
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-medium transition-all duration-200;
+    @apply focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-sky-500;
+    @apply disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-primary {
+    @apply btn bg-sky-500 text-white hover:bg-sky-600 active:bg-sky-700;
+  }
+
+  .dark .btn-primary {
+    @apply bg-sky-600 hover:bg-sky-500;
+  }
+
+  .btn-secondary {
+    @apply btn hover:bg-white/80;
+    background-color: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+  }
+
+  .dark .btn-secondary {
+    background-color: rgba(30, 41, 59, 0.7);
+    border-color: rgba(255, 255, 255, 0.1);
+    @apply hover:bg-slate-700/80;
+  }
+
+  .btn-sakura {
+    @apply btn bg-sakura-400 text-white hover:bg-sakura-500 active:bg-sakura-600;
+    box-shadow: 0 4px 20px rgba(244, 114, 182, 0.3);
+  }
+
+  .btn-ghost {
+    @apply btn hover:bg-gray-100/50;
+  }
+
+  .dark .btn-ghost {
+    @apply hover:bg-gray-800/50;
+  }
+
+  .btn-danger {
+    @apply btn bg-red-500 text-white hover:bg-red-600 active:bg-red-700;
+  }
+
+  /* Input styling */
+  .input {
+    @apply w-full rounded-xl border border-gray-200/50 bg-white/50 px-4 py-2.5;
+    @apply placeholder:text-gray-400;
+    @apply focus:border-sky-300 focus:bg-white focus:outline-none focus:ring-2 focus:ring-sky-200;
+    @apply transition-all duration-200;
+  }
+
+  .dark .input {
+    @apply border-gray-700/50 bg-slate-800/50 placeholder:text-gray-500;
+    @apply focus:border-sky-600 focus:bg-slate-800 focus:ring-sky-800;
+  }
+
+  .input-error {
+    @apply border-red-300 focus:border-red-300 focus:ring-red-200;
+  }
+
+  /* Tag styling */
+  .tag {
+    @apply inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-medium;
+    @apply bg-sky-100 text-sky-700;
+  }
+
+  .dark .tag {
+    @apply bg-sky-900/40 text-sky-300;
+  }
+
+  .tag-sakura {
+    @apply bg-sakura-100 text-sakura-700;
+  }
+
+  .dark .tag-sakura {
+    @apply bg-sakura-900/40 text-sakura-300;
+  }
+
+  .tag-mint {
+    @apply bg-mint-100 text-mint-700;
+  }
+
+  .dark .tag-mint {
+    @apply bg-mint-900/40 text-mint-300;
+  }
+
+  /* Status badges */
+  .badge-published {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply bg-green-100 text-green-700;
+  }
+
+  .dark .badge-published {
+    @apply bg-green-900/40 text-green-300;
+  }
+
+  .badge-draft {
+    @apply inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-medium;
+    @apply bg-yellow-100 text-yellow-700;
+  }
+
+  .dark .badge-draft {
+    @apply bg-yellow-900/40 text-yellow-300;
+  }
+
+  /* Callout box for MDX */
+  .callout {
+    @apply my-6 rounded-xl border-l-4 border-sakura-400 bg-sakura-50/50 p-4;
+  }
+
+  .dark .callout {
+    @apply border-sakura-600 bg-sakura-900/20;
+  }
+
+  /* Table styling */
+  .data-table {
+    @apply w-full text-left text-sm;
+  }
+
+  .data-table th {
+    @apply border-b border-gray-200/50 px-4 py-3 font-medium text-gray-600;
+  }
+
+  .dark .data-table th {
+    @apply border-gray-700/50 text-gray-400;
+  }
+
+  .data-table td {
+    @apply border-b border-gray-100/50 px-4 py-3;
+  }
+
+  .dark .data-table td {
+    @apply border-gray-800/50;
+  }
+
+  .data-table tr:hover td {
+    @apply bg-sky-50/50;
+  }
+
+  .dark .data-table tr:hover td {
+    @apply bg-sky-900/10;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-sky-500 via-sakura-400 to-mint-400 bg-clip-text text-transparent;
+  }
+
+  .animate-in {
+    animation: fadeIn 0.5s ease-out, slideUp 0.5s ease-out;
+  }
+
+  /* Reduce motion for accessibility */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Petal animation */
+.petal {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: linear-gradient(135deg, #fce4ec 0%, #f8bbd9 100%);
+  border-radius: 150% 0 150% 0;
+  pointer-events: none;
+  opacity: 0.7;
+  z-index: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .petal {
+    animation: petalFall var(--duration, 10s) linear infinite;
+    animation-delay: var(--delay, 0s);
+  }
+}
+
+/* MDX Editor custom styling */
+.mdxeditor {
+  background: transparent !important;
+}
+
+.mdxeditor [role="textbox"] {
+  background: transparent !important;
+  font-family: var(--font-crimson);
+}
+
+.mdxeditor-toolbar {
+  background-color: rgba(255, 255, 255, 0.7) !important;
+  backdrop-filter: blur(16px) !important;
+  border-radius: 0.75rem 0.75rem 0 0 !important;
+  border-bottom: none !important;
+}
+
+.dark .mdxeditor-toolbar {
+  background-color: rgba(30, 41, 59, 0.7) !important;
+}
+
+.mdxeditor-root-contenteditable {
+  min-height: 400px !important;
+  padding: 1rem !important;
+}
