@@ -66,25 +66,20 @@ git push -u origin main
 
 ### Bước 5: Setup Database Schema
 
-Sau khi deploy, cần push schema lên Turso:
+Sau khi deploy, cần push schema lên cloud database:
 
-**Cách 1: Local (khuyên dùng)**
 ```bash
-# Cập nhật .env.local với Turso URL
-DATABASE_URL="libsql://sokyu-db-xxx.turso.io?authToken=YOUR_TOKEN"
+# Tạo file .env.local với DATABASE_URL từ Neon
+echo 'DATABASE_URL="postgresql://..."' > .env.local
 
 # Push schema
 pnpm db:push
 
-# (Optional) Seed data mẫu
+# (Optional) Seed data mẫu  
 pnpm db:seed
 ```
 
-**Cách 2: Vercel CLI**
-```bash
-vercel env pull .env.local
-pnpm db:push
-```
+> **Lưu ý:** Nếu dùng Neon, nhớ đổi `provider = "postgresql"` trong `prisma/schema.prisma`
 
 ### 🎉 Done! 
 
